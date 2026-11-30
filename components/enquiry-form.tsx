@@ -98,6 +98,24 @@ export function EnquiryForm({
                   <option key={o}>{o}</option>
                 ))}
               </select>
+            ) : f.type === 'tel' ? (
+              <input
+                id={id}
+                name={f.name}
+                type="tel"
+                inputMode="numeric"
+                required={f.required}
+                autoComplete={f.autoComplete}
+                maxLength={10}
+                pattern="\d{10}"
+                title="Please enter a 10-digit phone number."
+                placeholder="0400000000"
+                onInput={(e) => {
+                  const el = e.currentTarget
+                  el.value = el.value.replace(/\D/g, '').slice(0, 10)
+                }}
+                className={inputClass}
+              />
             ) : (
               <input
                 id={id}
