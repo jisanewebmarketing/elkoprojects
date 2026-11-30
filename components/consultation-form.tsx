@@ -36,7 +36,8 @@ export function ConsultationForm({ categories }: { categories: ServiceCategory[]
 
   function validateStep(s: number): string {
     if (s === 0) {
-      if (!values.name?.trim() || !values.phone?.trim()) return 'Please enter your name and phone.'
+      if (!values.name?.trim()) return 'Please enter your name.'
+      if (!/^\d{10}$/.test(values.phone ?? '')) return 'Please enter a 10-digit phone number.'
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email ?? '')) return 'Please enter a valid email address.'
     }
     if (s === 1 && !values.address?.trim()) return 'Please enter the property address or suburb.'
@@ -107,7 +108,7 @@ export function ConsultationForm({ categories }: { categories: ServiceCategory[]
         {step === 0 && (
           <>
             <Field label="Name" required><input className={inputClass} autoComplete="name" value={values.name ?? ''} onChange={(e) => set('name', e.target.value)} /></Field>
-            <Field label="Phone" required><input className={inputClass} type="tel" autoComplete="tel" value={values.phone ?? ''} onChange={(e) => set('phone', e.target.value)} /></Field>
+            <Field label="Phone" required><input className={inputClass} type="tel" inputMode="numeric" maxLength={10} autoComplete="tel" placeholder="0400000000" value={values.phone ?? ''} onChange={(e) => set('phone', e.target.value.replace(/\D/g, '').slice(0, 10))} /></Field>
             <Field label="Email" required wide><input className={inputClass} type="email" autoComplete="email" value={values.email ?? ''} onChange={(e) => set('email', e.target.value)} /></Field>
             <Field label="Preferred contact method" wide>
               <Select value={values.contactMethod ?? 'Either'} onChange={(v) => set('contactMethod', v)} options={contactMethods} />
