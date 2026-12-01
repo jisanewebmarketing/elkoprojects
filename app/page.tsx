@@ -3,6 +3,7 @@ import { StatsBand } from '@/components/home/stats-band'
 import { CredentialsBar } from '@/components/home/credentials-bar'
 import { ServiceLanes } from '@/components/home/service-lanes'
 import { FeaturedProjects } from '@/components/home/featured-projects'
+import { BeforeAfterSection } from '@/components/home/before-after'
 import { ProjectReels } from '@/components/project-reels'
 import { reels } from '@/content/reels'
 import { ServiceAreas } from '@/components/home/service-areas'
@@ -20,6 +21,7 @@ export default function HomePage() {
       <CredentialsBar />
       <ServiceLanes />
       <FeaturedProjects />
+      <BeforeAfterSection />
       <ProjectReels
         reels={reels}
         intro="Short clips from recent sites — a feel for the finish and the detail our directors sign off on."
