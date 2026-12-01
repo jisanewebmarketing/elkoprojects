@@ -86,7 +86,7 @@ export function HeroVideo() {
                 href="/book-a-consultation"
                 className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
-                Book a Free Site Visit <ArrowRight className="size-4" aria-hidden />
+                Book a Discovery Call <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link
                 href="/projects"

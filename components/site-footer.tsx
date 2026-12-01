@@ -159,7 +159,7 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link href="/book-a-consultation" className="hover:text-foreground">Free site visit &amp; quote</Link>
+              <Link href="/book-a-consultation" className="hover:text-foreground">Book a Discovery Call</Link>
             </li>
           </ul>
         </div>
