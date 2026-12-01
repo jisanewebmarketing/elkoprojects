@@ -14,6 +14,7 @@ const inputClass =
 
 const propertyTypes = ['House', 'Terrace', 'Townhouse', 'Apartment', 'Duplex', 'Commercial', 'Strata building', 'Retirement living']
 const contactMethods = ['Phone', 'Email', 'Either']
+const timeSlots = ['Weekday morning (8am–12pm)', 'Weekday afternoon (12pm–5pm)', 'Weekday evening (after 5pm)', 'Saturday morning', 'Flexible / any time']
 const budgets = ['Under $100k', '$100k – $300k', '$300k – $750k', '$750k – $1.5M', '$1.5M+', 'Not sure yet']
 const designStatuses = ['No plans', 'Concept only', 'DA approved', 'CDC approved', 'Construction drawings']
 const roles = ['Owner', 'Strata committee', 'Developer', 'Tenant', 'Other']
@@ -110,8 +111,11 @@ export function ConsultationForm({ categories }: { categories: ServiceCategory[]
             <Field label="Name" required><input className={inputClass} autoComplete="name" value={values.name ?? ''} onChange={(e) => set('name', e.target.value)} /></Field>
             <Field label="Phone" required><input className={inputClass} type="tel" inputMode="numeric" maxLength={10} autoComplete="tel" placeholder="0400000000" value={values.phone ?? ''} onChange={(e) => set('phone', e.target.value.replace(/\D/g, '').slice(0, 10))} /></Field>
             <Field label="Email" required wide><input className={inputClass} type="email" autoComplete="email" value={values.email ?? ''} onChange={(e) => set('email', e.target.value)} /></Field>
-            <Field label="Preferred contact method" wide>
+            <Field label="Preferred contact method">
               <Select value={values.contactMethod ?? 'Either'} onChange={(v) => set('contactMethod', v)} options={contactMethods} />
+            </Field>
+            <Field label="Preferred time slot">
+              <Select value={values.timeSlot ?? ''} onChange={(v) => set('timeSlot', v)} options={timeSlots} placeholder="Select" />
             </Field>
           </>
         )}
@@ -131,10 +135,10 @@ export function ConsultationForm({ categories }: { categories: ServiceCategory[]
             <Field label="Sub-service">
               <Select value={values.subService ?? ''} onChange={(v) => set('subService', v)} options={subs} placeholder={subs.length ? 'Select' : '—'} disabled={subs.length === 0} />
             </Field>
-            <Field label="Describe the work" required wide>
+            <Field label="Brief about your project" required wide>
               <textarea className={inputClass} rows={5} value={values.scope ?? ''} onChange={(e) => set('scope', e.target.value)} />
             </Field>
-            <Field label="Plans or photos (PDF, JPG, PNG — up to 5, 10MB each)" wide>
+            <Field label="Drawings, plans or photos (PDF, JPG, PNG — up to 5, 10MB each)" wide>
               <label className="flex cursor-pointer items-center gap-2 rounded-sm border border-dashed border-input px-3.5 py-3 text-sm text-muted-foreground hover:border-primary">
                 <Paperclip className="size-4" aria-hidden /> Add files
                 <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" className="hidden" onChange={(e) => onFiles(e.target.files)} />
@@ -194,7 +198,7 @@ export function ConsultationForm({ categories }: { categories: ServiceCategory[]
           </button>
         ) : (
           <button type="button" onClick={onSubmit} disabled={submitting} className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60">
-            {submitting ? 'Sending…' : 'Book a free site visit & quote'} <ArrowRight className="size-4" aria-hidden />
+            {submitting ? 'Sending…' : 'Book a Free Site Visit'} <ArrowRight className="size-4" aria-hidden />
           </button>
         )}
       </div>
