@@ -48,6 +48,7 @@ export async function submitConsultation(formData: FormData): Promise<SubmitResu
       ['Email', email],
       ['Phone', phone],
       ['Preferred contact', get('contactMethod')],
+      ['Preferred time slot', get('timeSlot')],
       ['Property address / suburb', address],
       ['Property type', get('propertyType')],
       ['Service category', category],
