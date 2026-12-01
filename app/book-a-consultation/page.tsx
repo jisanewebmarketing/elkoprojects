@@ -8,12 +8,12 @@ import { commercialPages } from '@/content/commercial'
 import { remedialPages } from '@/content/remedial'
 
 export const metadata: Metadata = {
-  title: 'Book a free site visit & quote',
+  title: 'Book a Discovery Call',
   description:
     'Tell us about your project and a director will arrange a free on-site visit and a clear, documented quote — residential, commercial, remedial and inspections.',
   alternates: { canonical: '/book-a-consultation' },
   openGraph: {
-    title: 'Book a free site visit & quote | Elko Projects',
+    title: 'Book a Discovery Call | Elko Projects',
     description: 'Meet the directors on site. A free site visit and an honest, documented quote.',
     url: '/book-a-consultation',
   },
@@ -43,7 +43,7 @@ export default function BookPage() {
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero
-        eyebrow="Free site visit & quote"
+        eyebrow="Book a Discovery Call"
         title="Meet the directors on site."
         intro="Tell us a little about your project and we’ll arrange a free site visit. We qualify every project before quoting, so you get an honest answer on fit, budget and programme — and a documented quote, not a guess."
         crumbs={crumbs}

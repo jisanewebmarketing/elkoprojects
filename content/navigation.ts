@@ -57,7 +57,7 @@ export const mainNav: NavItem[] = [
   {
     label: 'Contact',
     href: '/contact-us',
-    description: 'Book a free site visit and quote.',
+    description: 'Book a discovery call with the directors.',
   },
 ]
 

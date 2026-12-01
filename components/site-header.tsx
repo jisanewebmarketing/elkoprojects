@@ -26,7 +26,7 @@ import { mainNav, type NavItem, type NavLink } from '@/content/navigation'
 import { Wordmark } from '@/components/wordmark'
 
 const CTA_HREF = '/book-a-consultation'
-const CTA_LABEL = 'Book a Free Site Visit'
+const CTA_LABEL = 'Book a Discovery Call'
 
 const icons: Record<string, LucideIcon> = {
   Home,
@@ -172,7 +172,7 @@ function MegaPanel({ item }: { item: NavItem }) {
       <div className="flex items-center justify-between gap-4 border-b border-border bg-secondary/50 px-5 py-3">
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{item.label}</p>
         <Link href="/book-a-consultation" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
-          Book a Free Site Visit <ArrowRight className="size-3" aria-hidden />
+          Book a Discovery Call <ArrowRight className="size-3" aria-hidden />
         </Link>
       </div>
       <ul className="grid grid-cols-2 gap-1 p-3 md:grid-cols-3">

@@ -198,7 +198,7 @@ export function ConsultationForm({ categories }: { categories: ServiceCategory[]
           </button>
         ) : (
           <button type="button" onClick={onSubmit} disabled={submitting} className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60">
-            {submitting ? 'Sending…' : 'Book a Free Site Visit'} <ArrowRight className="size-4" aria-hidden />
+            {submitting ? 'Sending…' : 'Book a Discovery Call'} <ArrowRight className="size-4" aria-hidden />
           </button>
         )}
       </div>

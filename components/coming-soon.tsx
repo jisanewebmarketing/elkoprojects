@@ -14,7 +14,7 @@ export function ComingSoon({ body }: { body: string }) {
             href="/book-a-consultation"
             className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90"
           >
-            Book a free site visit &amp; quote <ArrowRight className="size-4" aria-hidden />
+            Book a Discovery Call <ArrowRight className="size-4" aria-hidden />
           </Link>
           <a href={contact.phones[0].href} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
             <Phone className="size-4" aria-hidden />

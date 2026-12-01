@@ -29,7 +29,7 @@ export const faqsByKey: Record<string, Faq[]> = {
     },
     {
       q: 'How do I get a quote for my renovation or new home?',
-      a: 'Book a free site visit and quote online or call Elias on 0423 334 792. We come to your property, talk through scope, budget and timeline, and tell you honestly whether we are the right fit. Nothing proceeds until the design, budget and programme have been reviewed and signed off by you and Elko.',
+      a: 'Book a discovery call online or call Elias on 0423 334 792. A director will talk through your project and then arrange a free site visit to review scope, budget and timeline, and tell you honestly whether we are the right fit. Nothing proceeds until the design, budget and programme have been reviewed and signed off by you and Elko.',
     },
   ],
   commercial: [
@@ -51,7 +51,7 @@ export const faqsByKey: Record<string, Faq[]> = {
     },
     {
       q: 'How does the commercial quoting process work?',
-      a: 'Book a free site visit and both directors will review the tenancy, scope, budget and programme with you. We then follow a stage-gate process: analyse and qualify, design and budget, review and approve, then build and hand over. Nothing starts on site without your written sign-off.',
+      a: 'Book a discovery call and both directors will review the tenancy, scope, budget and programme with you. We then follow a stage-gate process: analyse and qualify, design and budget, review and approve, then build and hand over. Nothing starts on site without your written sign-off.',
     },
   ],
   remedial: [
