@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { Phone, Mail, Clock } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { EnquiryForm } from '@/components/enquiry-form'
 import { contact, serviceAreas } from '@/lib/site-data'
@@ -61,22 +62,52 @@ export default function ContactPage() {
             </figcaption>
           </figure>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Phone</h2>
-              {contact.phones.map((p) => (
-                <a key={p.href} href={p.href} className="font-display text-xl font-bold leading-tight hover:text-primary">
-                  {p.display}
-                  <span className="block text-sm font-medium text-muted-foreground">{p.name}</span>
-                </a>
-              ))}
+          <div className="divide-y divide-border rounded-md border border-border bg-card">
+            {/* Phones */}
+            <div className="flex items-start gap-4 p-5">
+              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Phone className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Call a director</h2>
+                <div className="mt-2 flex flex-col gap-2">
+                  {contact.phones.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      className="group flex items-baseline gap-2 font-display text-lg font-bold leading-tight hover:text-primary"
+                    >
+                      {p.display}
+                      <span className="text-sm font-medium text-muted-foreground group-hover:text-primary">{p.name}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email</h2>
-              <a href={`mailto:${contact.email}`} className="font-display text-base font-bold leading-tight break-words hover:text-primary">
-                {contact.email}
-              </a>
-              <p className="mt-auto text-sm text-muted-foreground">{contact.hours}</p>
+            {/* Email */}
+            <div className="flex items-start gap-4 p-5">
+              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Mail className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email us</h2>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="mt-2 block truncate font-display text-base font-bold leading-tight hover:text-primary"
+                >
+                  {contact.email}
+                </a>
+              </div>
+            </div>
+            {/* Hours */}
+            <div className="flex items-start gap-4 p-5">
+              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Clock className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Opening hours</h2>
+                <p className="mt-2 font-display text-base font-bold leading-tight">{contact.hours}</p>
+              </div>
             </div>
           </div>
         </aside>
