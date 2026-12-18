@@ -25,7 +25,7 @@ export const contact = {
   facebook: 'https://www.facebook.com/ElkoProjectsPtyLtd',
   linkedin: 'https://www.linkedin.com/company/elko-projectsptyltd/',
   tiktok: 'https://www.tiktok.com/@elko.projects',
-  hours: 'Mon to Fri 7am to 5pm',
+  hours: 'Mon to Fri 6:30am to 5:30pm',
 }
 
 // Shown as the compact credentials bar on the homepage.
